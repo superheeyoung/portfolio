@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>유핀테크허브 | 성희영 Android 포트폴리오</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;max-width:890px;padding:40px 32px 70px;color:#37465a;font:15px/1.8 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans CJK KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere;letter-spacing:-.025em}
+a,aside strong{color:#205bc1}a{text-decoration:none;font-size:14px}a:hover{text-decoration:underline}
+h1,h2,h3,strong{color:#152438}h1{font-size:34px;margin:20px 0 0}h2{margin:42px 0 16px;border-bottom:2px solid #263954;padding-bottom:8px;font-size:23px}h3{border-top:1px solid #dce3ed;padding-top:30px;margin:34px 0 8px;font-size:21px;line-height:1.5}h2+h3{border:0;padding-top:0;margin-top:23px}
+.date{color:#61738a;margin:0 0 16px}p{margin:8px 0}p:has(>strong:only-child){margin-top:21px;margin-bottom:4px}ul{padding-left:21px;margin:10px 0}li::marker{color:#8498b3}
+code{display:inline-block;font-weight:500;font-size:13px;font-family:inherit;background:#eef2f7;border-radius:5px;margin:2px 2px 2px 0;padding:2px 9px}
+aside{background:#f1f6ff;padding:14px 19px;border-left:3px solid #3674df;margin:22px 0;border-radius:0 8px 8px 0}aside p:first-child,aside p:last-child{margin:0}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{border-bottom:1px solid #dee5ec;padding:10px;text-align:left}th{background:#f4f7fb}td:first-child{font-weight:600;width:28%}
+section{display:grid;grid-template-columns:1fr 1fr;gap:18px;background:#f4f6fa;padding:24px 16px;border-radius:12px}figure{margin:0;text-align:center}img{width:100%;max-width:284px;height:auto;display:block;margin:auto;box-shadow:0 3px 14px #122b4612;border-radius:8px}figcaption{font-size:13px;margin-top:10px;color:#536680}
+@media(max-width:600px){body{padding:24px 18px;font-size:14px}section{grid-template-columns:1fr}h3{font-size:19px}th,td{padding:8px 5px}table{font-size:13px}td:first-child{width:36%}}
+</style>
+<meta name="robots" content="noindex"></head>
+<body>
+<a href="index.html#career">← 경력사항</a>
+<h1>유핀테크허브</h1>
+<p class="date">2024.10 – 2026.07 | Android Developer</p>
+<p>해외송금 서비스 유트랜스퍼(Utransfer) 한국 및 미국 Android 앱의 신규 기능 개발, 오픈뱅킹 기능 출시를 위한 금융보안원 서비스 취약점 점검 대응, Compose + MVI 패턴 기반 마이그레이션, 서비스 운영 및 유지보수를 담당했습니다.</p>
+<nav aria-label="유트랜스퍼 Google Play" style="display:flex;flex-wrap:wrap;gap:6px 24px;margin-top:18px">
+  <a href="https://play.google.com/store/apps/details?id=com.utransfer.kr.app" target="_blank" rel="noopener">한국 앱 · Google Play ↗</a>
+  <a href="https://play.google.com/store/apps/details?id=com.utransfer.us.app" target="_blank" rel="noopener">미국 앱 · Google Play ↗</a>
+</nav>
+<h2>핵심 프로젝트</h2>
+<h3>Compose·MVI 기반 월렛 충전 금액 입력 기능 개발</h3>
+<p><code>Jetpack Compose</code> <code>MVI</code></p>
+<p><strong>개발 배경</strong></p>
+<p>월렛 충전 기능은 입금 방식과 입력 자릿수에 따라 실제 충전 금액의 환산 기준이 달라지는 구조였습니다. 사용자가 입력한 숫자를 실제 충전 금액으로 변환하면서도 자연스럽게 입력을 이어갈 수 있도록 화면을 구성해야 했습니다.</p>
+<p><strong>설계 및 구현</strong></p>
+<p>사용자의 입력값에 따라 표시 금액과 유효성 검증 결과가 함께 변경되므로, 입력 이벤트와 화면 상태를 일관되게 관리할 수 있도록 Compose와 MVI 패턴을 적용했습니다.</p>
+<ul><li>입금 방식 및 입력 자릿수에 따른 금액 자동 환산 로직 구현</li>
+<li>금액 자동 변환 이후에도 커서 위치가 유지되도록 입력 처리</li>
+<li>입력값 변경 시 서버에서 제공하는 기준에 따라 실시간 유효성 검증 및 오류 메시지 표시</li></ul>
+<p><strong>은행계좌 입금 시 금액 환산 예시</strong></p>
+<table><tr><th> 사용자 입력 </th><th> 환산 기준 </th><th> 표시 금액 </th></tr><tr><td> 1 </td><td> × 1,000 </td><td> 1,000원 </td></tr><tr><td> 12 </td><td> × 100 </td><td> 1,200원 </td></tr><tr><td> 125 </td><td> × 100 </td><td> 12,500원 </td></tr></table>
+<aside><p><strong>개발 결과</strong></p>
+<p>사용자가 전체 금액을 직접 입력하지 않아도 환산된 충전 금액을 확인할 수 있도록 구현했습니다. 입력 중 커서 위치를 유지하고 <strong>잘못된 금액 입력에 대한 안내를 즉시 제공</strong>하여 입력 편의성을 높였습니다.</p></aside><section>
+<figure><img src="../images/wallet-charge.png" alt="월렛 충전 금액 입력 화면"><figcaption>월렛 충전 · 금액 입력</figcaption></figure>
+<figure><img src="../images/wallet-withdraw.png" alt="월렛 출금 시 잔액 부족 안내"><figcaption>월렛 출금 · 잔액 부족 안내</figcaption></figure>
+</section>
+
+<h3>해외송금 수취인 정보 입력 화면의 SDUI 전환</h3>
+<p><code>Kotlin</code> <code>Server-Driven UI</code> <code>Retrofit</code></p>
+<p><strong>개선 배경</strong></p>
+<p>해외송금 서비스 특성상 송금 대상 국가별 수취 방식과 필수 입력 정보가 빈번하게 변경되었습니다. 기존에는 국가별 입력 항목을 앱 코드에서 직접 정의하고 있어 정책이 변경될 때마다 코드 수정과 앱 배포가 필요했으며, 긴급한 정책 변경 시에는 강제 업데이트를 진행해야 했습니다.</p>
+<p><strong>설계 및 구현</strong></p>
+<p>국가별로 상이한 수취인 정보 입력 항목과 송금 정책에 따라 변경되는 입력값 검증 규칙(Regex)을 서버에서 관리하면 앱 배포 의존성을 낮출 수 있다고 판단했습니다.</p>
+<ul><li>앱의 Data Layer에 하드코딩되어 있던 국가별 입력 항목과 검증 규칙을 서버 응답 기반의 동적 UI 구조로 리팩토링</li>
+<li>송금 대상 국가에 따라 필요한 수취인 입력 항목을 동적으로 구성</li></ul>
+<aside><p><strong>개선 결과</strong></p>
+<p>기존에 지원하는 UI 컴포넌트 범위 내에서 <strong>앱 재배포 없이 국가별 입력 항목을 변경</strong>할 수 있도록 개선했습니다. 국가별 정책 변경에 따른 Android 코드 수정 및 배포 부담을 줄였습니다.</p></aside>
+
+<h3>금융보안원 취약점 점검 대응 및 개인정보 보호 강화</h3>
+<p><code>Android Memory Profiler</code> <code>Heap Dump</code> <code>개인정보 암호화</code></p>
+<p><strong>문제 상황</strong></p>
+<p>자동출금 기능 배포를 위한 오픈뱅킹 기능 출시 전, 금융보안원의 핀테크 서비스 취약점 점검 과정에서 신분증 인증 시 사용자의 생년월일이 앱 메모리에 평문으로 노출되는 문제가 발견되었습니다.</p>
+<p><strong>원인 분석 및 해결 과정</strong></p>
+<p>Android Studio의 Memory Profiler를 활용해 Heap Dump를 분석한 결과, API 통신 과정에서 사용된 생년월일 데이터가 평문 상태로 메모리에 남아 있는 것을 확인했습니다.</p>
+<p>불변 객체인 <code>String</code>의 특성상 민감정보 사용 직후 데이터를 명시적으로 제거하기 어렵다고 판단했습니다.</p>
+<ul><li>생년월일을 처리하는 구간에 암호화 적용</li>
+<li>민감정보를 직접 초기화할 수 있도록 데이터 처리 방식을 <code>String</code>에서 <code>CharArray</code>로 변경</li>
+<li>서버 통신 완료 직후 해당 배열의 데이터를 초기화하도록 구현</li></ul>
+<aside><p><strong>개선 결과</strong></p>
+<p>수정 후 동일한 인증 과정에서 Heap Dump를 다시 분석하여 생년월일이 메모리에 평문으로 남아 있지 않음을 검증했습니다. 이후 <strong>금융보안원의 보안 취약점 점검을 통과하고 오픈뱅킹 기반 자동출금 기능을 출시했습니다</strong>.</p></aside>
+<h2>기타 주요 업무</h2>
+<p><strong>기존 앱 아키텍처 및 UI 개선</strong></p>
+<ul><li>XML·DataBinding·MVVM 기반 화면을 Jetpack Compose·MVI 구조로 전환</li>
+<li>기존 디자인 시스템의 Custom View를 Compose UI 컴포넌트로 전환</li>
+<li>기존 화면 및 디자인 시스템 전환 작업 <strong>60% 완료</strong></li></ul>
+<p><strong>해외송금 및 오픈뱅킹 서비스 개발</strong></p>
+<ul><li>오픈뱅킹 계좌 연결 및 ARS 인증 기능 개발</li>
+<li>Paging 3와 Room을 활용한 거래내역 조회 및 기간·거래 유형별 필터 기능 구현. 대량의 거래 데이터를 페이지 단위로 로드하여 메모리 사용 부담을 줄이고, 로컬 데이터 캐싱을 통해 불필요한 네트워크 요청 최소화</li>
+<li>은행계좌, ATM, 편의점 등 입금 방식별 월렛 충전 및 출금 기능 개발</li></ul>
+<h2>기술 스택</h2>
+<p><code>Kotlin</code> <code>Jetpack Compose</code> <code>MVI</code> <code>MVVM</code> <code>Clean Architecture</code> <code>Multi Module</code> <code>DataBinding</code> <code>Coroutine</code> <code>Flow</code> <code>Hilt</code> <code>Retrofit</code> <code>Paging 3</code> <code>Room</code> <code>Firebase</code></p>
+
+</body>
+</html>
